@@ -1,0 +1,302 @@
+{
+  "reference": {
+    "ref_target_d95_pct": 96.88388099527418,
+    "ref_target_d50_pct": 100.0513803208047,
+    "ref_target_d2_pct": 104.96194257105823,
+    "ref_target_v95_pct": 97.6709241172051,
+    "ref_target_mean_pct": 99.99249265635139,
+    "ref_oar_mean_pct": 33.6761059218001,
+    "ref_oar_d2_pct": 58.439550790275085,
+    "ref_shortfall_pp": 0.0,
+    "ref_target_n_voxels": 2662,
+    "ref_oar_n_voxels": 500,
+    "ref_shortfall_93_pp": 0.0,
+    "ref_shortfall_95_pp": 0.0,
+    "ref_shortfall_97_pp": 0.11611900472581738,
+    "dij_meta": {
+      "dose_grid": {
+        "dimensions": [
+          126,
+          126,
+          81
+        ],
+        "origin": [
+          -251.0,
+          -251.0,
+          -160.0
+        ],
+        "resolution": {
+          "x": 4.0,
+          "y": 4.0,
+          "z": 4.0
+        },
+        "direction": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "num_voxels": 1285956
+      },
+      "shape": [
+        1285956,
+        2421
+      ],
+      "nnz": 27519238,
+      "dtype": "float32",
+      "total_num_of_bixels": 2421,
+      "beam_num_counts": {
+        "0": 1200,
+        "1": 1221
+      },
+      "rbe": 1.0,
+      "dij_runtime_s": 9.366670544999579,
+      "matrix_bytes_est": 225297732
+    },
+    "opt_meta": {
+      "opt_runtime_s": 32.74423985099975,
+      "num_iter": 292,
+      "nfev": 297,
+      "njev": 297,
+      "success": true,
+      "status": 0,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "final_objective": 4.483571096032392,
+      "initial_objective": 13762.39892578125,
+      "w_min": 0.0,
+      "w_max": 618.6787390526159,
+      "w_sum": 90268.59736346689,
+      "w_n_positive": 1373,
+      "w_len": 2421
+    },
+    "a0_w0_vs_engine_max_abs_gy_fx": 0.0,
+    "forward_vs_engine_max_abs_gy_fx": 2.1832054770687392e-06,
+    "forward_runtime_s": 9.287797070000124
+  },
+  "control": {
+    "case_id": "control",
+    "is_control": true,
+    "position": "control",
+    "thickness_nominal_mm": 0.0,
+    "material": "control",
+    "actual_thickness_mm": 0.0,
+    "actual_height_y_mm": 0.0,
+    "actual_length_z_mm": 0.0,
+    "n_voxels_insert": 0,
+    "insert_volume_cm3": 0.0,
+    "x_range_mm": null,
+    "y_range_mm": null,
+    "z_range_mm": null,
+    "hu_value": null,
+    "rsp_value": 1.035143817593061,
+    "background_hu_median": 36.993492203222104,
+    "background_hu_mean": 26.041871207987366,
+    "background_hu_std": 47.674220975814116,
+    "background_rsp_median": 1.035143817593061,
+    "central_ray_y_mm": -16.0,
+    "central_ray_z_mm": 0.0,
+    "delta_wepl_central_mm": 0.0,
+    "abs_delta_wepl_central_mm": 0.0,
+    "beam0_total_rays": 130,
+    "beam0_rays_intersecting_insert": 0,
+    "beam0_fraction_rays_hit": 0.0,
+    "beam0_mean_abs_delta_wepl_mm": 0.0,
+    "beam1_entrance_voxels_modified": 0,
+    "fixed_target_d95_pct": 96.88388099527418,
+    "fixed_target_d50_pct": 100.0513803208047,
+    "fixed_target_d2_pct": 104.96194257105823,
+    "fixed_target_v95_pct": 97.6709241172051,
+    "fixed_target_mean_pct": 99.99249265635139,
+    "fixed_oar_mean_pct": 33.6761059218001,
+    "fixed_oar_d2_pct": 58.439550790275085,
+    "fixed_shortfall_pp": 0.0,
+    "fixed_target_n_voxels": 2662,
+    "fixed_oar_n_voxels": 500,
+    "fixed_shortfall_93_pp": 0.0,
+    "fixed_shortfall_95_pp": 0.0,
+    "fixed_shortfall_97_pp": 0.11611900472581738,
+    "reopt_target_d95_pct": 96.88388099527418,
+    "reopt_target_d50_pct": 100.0513803208047,
+    "reopt_target_d2_pct": 104.96194257105823,
+    "reopt_target_v95_pct": 97.6709241172051,
+    "reopt_target_mean_pct": 99.99249265635139,
+    "reopt_oar_mean_pct": 33.6761059218001,
+    "reopt_oar_d2_pct": 58.439550790275085,
+    "reopt_shortfall_pp": 0.0,
+    "reopt_target_n_voxels": 2662,
+    "reopt_oar_n_voxels": 500,
+    "reopt_shortfall_93_pp": 0.0,
+    "reopt_shortfall_95_pp": 0.0,
+    "reopt_shortfall_97_pp": 0.11611900472581738,
+    "delta_d95_pp": 0.0,
+    "delta_d2_pp": 0.0,
+    "delta_v95_pp": 0.0,
+    "delta_oar_mean_pp": 0.0,
+    "delta_oar_d2_pp": 0.0,
+    "shortfall_reduction_95_pp": 0.0,
+    "shortfall_reduction_93_pp": 0.0,
+    "shortfall_reduction_97_pp": 0.0,
+    "worsened_coverage": false,
+    "fixed_vs_ref_max_abs_gy_fx": 0.0,
+    "reopt_vs_ref_max_abs_gy_fx": 0.0,
+    "beam0_max_abs_diff_gy_fx": 0.0,
+    "beam1_max_abs_diff_gy_fx": 0.0,
+    "fixed_recalc_runtime_s": 11.248262869999962,
+    "dij_runtime_s": 9.445132505999936,
+    "matvec_runtime_s": 1.803130364000026,
+    "opt_runtime_s": 63.083088810999925,
+    "total_case_runtime_s": 74.33135168099989,
+    "matrix_nnz": 27519238,
+    "matrix_bytes_est": 225297732,
+    "opt_num_iter": 292,
+    "opt_success": true,
+    "opt_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "opt_final_objective": 4.483571096032392,
+    "w_min": 0.0,
+    "w_max": 618.6787390526159,
+    "w_sum": 90268.59736346689,
+    "peak_rss_mb": 1653.65234375
+  },
+  "structures": {
+    "Core": {
+      "voi_type": "OAR",
+      "ct_n_voxels": 1320,
+      "ct_volume_cm3": 29.7,
+      "phys_min_mm": [
+        -10.0,
+        -10.0,
+        -47.5
+      ],
+      "phys_max_mm": [
+        8.0,
+        8.0,
+        50.0
+      ],
+      "centroid_mm": [
+        -1.545454545454561,
+        -1.545454545454561,
+        1.25
+      ]
+    },
+    "OuterTarget": {
+      "voi_type": "TARGET",
+      "ct_n_voxels": 7458,
+      "ct_volume_cm3": 167.805,
+      "phys_min_mm": [
+        -37.0,
+        -37.0,
+        -40.0
+      ],
+      "phys_max_mm": [
+        35.0,
+        5.0,
+        40.0
+      ],
+      "centroid_mm": [
+        -1.6910699919549188,
+        -16.58527755430407,
+        0.142129257173508
+      ]
+    },
+    "BODY": {
+      "voi_type": "OAR",
+      "ct_n_voxels": 601736,
+      "ct_volume_cm3": 13539.06,
+      "phys_min_mm": [
+        -154.0,
+        -76.0,
+        -152.5
+      ],
+      "phys_max_mm": [
+        149.0,
+        74.0,
+        147.5
+      ],
+      "centroid_mm": [
+        -1.8046967440870958,
+        -0.9853224669955125,
+        -1.942317727375439
+      ]
+    }
+  },
+  "dose_grid": {
+    "dimensions": [
+      126,
+      126,
+      81
+    ],
+    "origin": [
+      -251.0,
+      -251.0,
+      -160.0
+    ],
+    "resolution": {
+      "x": 4.0,
+      "y": 4.0,
+      "z": 4.0
+    },
+    "direction": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "num_voxels": 1285956,
+    "voxel_volume_cm3": 0.064,
+    "target_n_voxels": 2662,
+    "oar_n_voxels": 500,
+    "target_volume_cm3": 170.368,
+    "oar_volume_cm3": 32.0
+  },
+  "stf_signature": {
+    "total_bixels": 2421,
+    "bixels_per_beam": [
+      1200,
+      1221
+    ],
+    "rays_per_beam": [
+      130,
+      130
+    ],
+    "iso_center_mm": [
+      -1.6910699919549188,
+      -16.58527755430407,
+      0.142129257173508
+    ],
+    "source_points_mm": [
+      [
+        10000.0,
+        -6.123233995736766e-13,
+        0.0
+      ],
+      [
+        -10000.0,
+        1.83697019872103e-12,
+        0.0
+      ]
+    ],
+    "sha256": "a10594cc4b596d11d844b4967db38b9145277df7e8d3e02bea37ae6314946e07"
+  }
+}

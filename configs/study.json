@@ -1,0 +1,113 @@
+{
+  "study_id": "proton-adaptation-tg119-v1",
+  "frozen_date": "2026-12-23",
+  "status": "frozen_before_full_matrix",
+  "amendments": [],
+  "upstream": {
+    "package": "pyRadPlan",
+    "version": "0.10.2",
+    "git_tag": "v0.10.2",
+    "git_commit": "9b40c4b788ad056d370689f7658598b4ad0fdf0b",
+    "license": "BSD-3-Clause",
+    "phantom_resource": "pyRadPlan.data.phantoms/TG119.mat",
+    "phantom_sha256": "f4e34fface3a9dc2ce21106c65921d590fabd72eaff9d78845c92d00ffb42c74",
+    "machine_resource": "pyRadPlan.data.machines/protons_Generic.mat",
+    "machine_sha256": "24d1a5f24e0adcb39b28aa688787c8c9559d419a39273a2b9093e9088d96393d"
+  },
+  "structures": {
+    "oar_name": "Core",
+    "oar_index": 0,
+    "target_name": "OuterTarget",
+    "target_index": 1,
+    "body_name": "BODY",
+    "body_index": 2
+  },
+  "plan": {
+    "radiation_mode": "protons",
+    "machine": "Generic",
+    "dose_quantity": "physical_dose",
+    "bio_model": "constant_rbe",
+    "rbe": 1.0,
+    "convert_dose_objectives": false,
+    "num_of_fractions": 25,
+    "prescribed_dose_total_gy": 50.0,
+    "prescribed_dose_per_fx_gy": 2.0,
+    "dose_convention": "per_fraction"
+  },
+  "stf": {
+    "generator": "IMPT",
+    "gantry_angles_deg": [90.0, 270.0],
+    "couch_angles_deg": [0.0, 0.0],
+    "bixel_width_mm": 6.0,
+    "longitudinal_spot_spacing_mm": 5.0,
+    "add_margin": true
+  },
+  "dose_calc": {
+    "engine": "HongPB",
+    "dose_grid_resolution_mm": {"x": 4.0, "y": 4.0, "z": 4.0},
+    "fine_grid_resolution_mm": {"x": 3.0, "y": 3.0, "z": 2.5},
+    "lateral_model": "double",
+    "geometric_lateral_cutoff_mm": 30.0,
+    "dosimetric_lateral_cutoff": 0.99,
+    "calc_let": false,
+    "calc_bio_dose": false,
+    "hlut_hu": [-1024.0, -999.0, -90.0, -45.0, 0.0, 100.0, 350.0, 3000.0],
+    "hlut_rsp": [0.001, 0.001, 0.95, 0.99, 1.0, 1.095, 1.199, 2.505]
+  },
+  "objectives": {
+    "Core": [
+      {"type": "SquaredOverdosing", "priority": 150.0, "d_max_gy_fx": 0.9, "quantity": "physical_dose"}
+    ],
+    "OuterTarget": [
+      {"type": "SquaredDeviation", "priority": 2000.0, "d_ref_gy_fx": 2.0, "quantity": "physical_dose"},
+      {"type": "SquaredUnderdosing", "priority": 1500.0, "d_min_gy_fx": 1.96, "quantity": "physical_dose"},
+      {"type": "SquaredOverdosing", "priority": 1000.0, "d_max_gy_fx": 2.08, "quantity": "physical_dose"}
+    ],
+    "BODY": [
+      {"type": "SquaredOverdosing", "priority": 20.0, "d_max_gy_fx": 2.1, "quantity": "physical_dose"}
+    ]
+  },
+  "solver": {
+    "name": "scipy",
+    "method": "L-BFGS-B",
+    "bounds": "nonnegative",
+    "abs_obj_tol": 1e-6,
+    "ftol": 1e-7,
+    "gtol": 1e-4,
+    "max_iter": 500
+  },
+  "perturbations": {
+    "affected_beam_index": 0,
+    "affected_gantry_angle_deg": 90.0,
+    "upstream_x_mm": 96.5,
+    "thicknesses_nominal_mm": [5, 10, 15],
+    "positions": {
+      "central": {
+        "dy_from_iso_mm": [-22.0, 22.0],
+        "dz_from_iso_mm": [-42.0, 42.0],
+        "description": "Centred on the beam central axis covering the full target height"
+      },
+      "partial": {
+        "dy_from_iso_mm": [-40.0, -2.0],
+        "dz_from_iso_mm": [-42.0, 42.0],
+        "description": "Shifted anteriorly to overlap roughly half of the target while missing the central target ray by 2 mm"
+      }
+    },
+    "materials": {
+      "low": {
+        "hu": -700.0,
+        "description": "Low-stopping-power insert representing an air-rich/lung-equivalent cavity"
+      },
+      "high": {
+        "hu": 1000.0,
+        "description": "High-stopping-power insert representing dense bone"
+      }
+    }
+  },
+  "evaluation": {
+    "primary_shortfall_threshold_pct": 95.0,
+    "sensitivity_thresholds_pct": [93.0, 97.0],
+    "highlight_budget_k": 3,
+    "fine_grid_preselected_case": "central_15mm_high"
+  }
+}

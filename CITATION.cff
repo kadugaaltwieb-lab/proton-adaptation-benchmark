@@ -1,0 +1,64 @@
+cff-version: 1.2.0
+title: "Which proton plans benefit most from reoptimisation? (proton-adaptation-benchmark)"
+version: 1.0.0
+date-released: "2026-12-23"
+message: >-
+  If you reference this benchmark, please cite this repository together with
+  upstream pyRadPlan, matRad, and AAPM TG-119.
+type: software
+license: MIT
+authors:
+  - name: "proton-adaptation-benchmark contributors"
+    alias: "kadugaaltwieb-lab"
+repository-code: "https://github.com/kadugaaltwieb-lab/proton-adaptation-benchmark"
+keywords:
+  - proton therapy
+  - adaptive radiotherapy
+  - spot-weight reoptimisation
+  - resource allocation
+  - pyRadPlan
+  - TG-119
+references:
+  - type: software
+    title: "pyRadPlan"
+    version: "0.10.2"
+    date-released: "2026-12-06"
+    doi: "10.5281/zenodo.15006909"
+    repository-code: "https://github.com/e0404/pyRadPlan"
+    license: BSD-3-Clause
+  - type: article
+    title: "Development of the open-source dose calculation and optimization toolkit matRad"
+    authors:
+      - family-names: Wieser
+        given-names: Hans-Peter
+    journal: "Medical Physics"
+    volume: 44
+    issue: 6
+    start: 2556
+    end: 2568
+    year: 2017
+    doi: "10.1002/mp.12251"
+  - type: article
+    title: "IMRT commissioning: Multiple institution planning and dosimetry comparisons, a report from AAPM Task Group 119"
+    authors:
+      - family-names: Ezzell
+        given-names: Gary A.
+    journal: "Medical Physics"
+    volume: 36
+    issue: 11
+    start: 5359
+    end: 5373
+    year: 2009
+    doi: "10.1118/1.3238104"
+  - type: article
+    title: "A pencil beam algorithm for proton dose calculations"
+    authors:
+      - family-names: Hong
+        given-names: Linda
+    journal: "Physics in Medicine & Biology"
+    volume: 41
+    issue: 8
+    start: 1305
+    end: 1330
+    year: 1996
+    doi: "10.1088/0031-9155/41/8/005"

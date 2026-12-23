@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which proton plans benefit most from reoptimisation? — Static Explorer</title>
+  <meta name="description" content="Interactive static explorer of precomputed fixed-budget proton plan adaptation results across 12 perturbed TG-119 phantom scenarios.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2318202c'/%3E%3Ccircle cx='8' cy='8' r='4.5' fill='none' stroke='%23ffd166' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Reproducible Medical Physics Benchmark &middot; Precomputed Data</p>
+      <h1>Which proton plans benefit most from reoptimisation?</h1>
+      <p class="subtitle">
+        Retrospective fixed-budget comparison across 12 perturbed TG-119 phantom scenarios using
+        <code>pyRadPlan 0.10.2</code> (physical dose, % of 2.0 Gy/fx). No backend, trackers, or browser dose engine.
+      </p>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <noscript>
+      <section class="panel" role="alert">
+        <h2>JavaScript disabled — static summary</h2>
+        <p>
+          This explorer requires JavaScript to scrub budgets and inspect individual slices. Static figures and CSV
+          tables remain available directly in the repository under <code>results/</code> and <code>docs/methods.md</code>.
+        </p>
+        <p><a href="https://github.com/kadugaaltwieb-lab/proton-adaptation-benchmark">Return to repository and static tables</a>.</p>
+      </section>
+    </noscript>
+
+    <section id="controls-panel" class="panel controls-panel" aria-label="Budget and threshold controls">
+      <div class="control-group slider-group">
+        <label for="budget-slider">
+          Reoptimisation budget: <strong id="budget-value">k = 3</strong> of 12 scenarios
+        </label>
+        <div class="slider-row">
+          <button type="button" id="budget-dec" class="btn-step" aria-label="Decrease budget by 1">&minus;</button>
+          <input type="range" id="budget-slider" min="0" max="12" step="1" value="3" aria-valuemin="0" aria-valuemax="12" aria-valuenow="3">
+          <button type="button" id="budget-inc" class="btn-step" aria-label="Increase budget by 1">+</button>
+        </div>
+        <p class="hint">Use Left/Right arrow keys to change budget, Home/End for 0/12.</p>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label" id="thr-label">Shortfall threshold</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="thr-label">
+          <button type="button" class="seg-btn" data-thr="93" role="radio" aria-checked="false">93%</button>
+          <button type="button" class="seg-btn is-active" data-thr="95" role="radio" aria-checked="true">95% (primary)</button>
+          <button type="button" class="seg-btn" data-thr="97" role="radio" aria-checked="false">97%</button>
+        </div>
+      </div>
+
+      <div class="control-group rule-legend" aria-label="Summary at selected budget">
+        <div class="kpi-row" id="kpi-strip">
+          <div class="kpi"><span class="kpi-name geo-text">Geometry</span><strong id="kpi-geo">—</strong></div>
+          <div class="kpi"><span class="kpi-name dose-text">Dose rule</span><strong id="kpi-dose">—</strong></div>
+          <div class="kpi"><span class="kpi-name rand-text">Random mean</span><strong id="kpi-rand">—</strong></div>
+          <div class="kpi"><span class="kpi-name hind-text">Hindsight</span><strong id="kpi-hind">—</strong></div>
+        </div>
+        <p class="hint" id="kpi-tradeoff">Max Core D2 increase at k = 3: —</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="alloc-heading">
+      <div class="panel-header">
+        <h2 id="alloc-heading">Allocation curves across budgets k = 0 to 12</h2>
+        <p class="caption">Mean shortfall below the selected threshold (pp of prescription). Shaded band shows 5th–95th percentile across all 4,096 subsets (220 subsets at k = 3).</p>
+      </div>
+      <div id="alloc-chart-wrap" class="svg-wrap">
+        <svg id="alloc-svg" viewBox="0 0 760 308" role="img" aria-label="Line chart of mean shortfall versus reoptimisation budget for Geometry, Dose, Random, and Hindsight rules"></svg>
+      </div>
+    </section>
+
+    <section class="split-grid">
+      <div class="panel" aria-labelledby="table-heading">
+        <div class="panel-header">
+          <h2 id="table-heading">Scenarios (click or use Up/Down keys)</h2>
+          <p class="caption">Badges show which rules select each case at the current budget k.</p>
+        </div>
+        <div class="table-scroll">
+          <table class="case-table" id="case-table">
+            <thead>
+              <tr>
+                <th scope="col">Case</th>
+                <th scope="col">Selected</th>
+                <th scope="col" class="num">|&Delta;WEPL|</th>
+                <th scope="col" class="num">D95 Fix</th>
+                <th scope="col" class="num">D95 Reopt</th>
+                <th scope="col" class="num">&Delta;Core D2</th>
+              </tr>
+            </thead>
+            <tbody id="case-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel" aria-labelledby="detail-heading">
+        <div class="panel-header">
+          <h2 id="detail-heading">Case detail: <span id="selected-case-title">—</span></h2>
+          <p class="caption" id="selected-case-sub">Central axial slice (z = 0.0 mm). Colour limits fixed at 0–125% Rx (dose) and &plusmn;35% Rx (difference).</p>
+        </div>
+
+        <div class="slice-grid">
+          <figure class="slice-card">
+            <canvas id="canvas-fix" width="320" height="200" aria-label="Fixed-weight recalculated axial dose slice"></canvas>
+            <figcaption>Fixed weights (D<sub>i</sub> = A<sub>i</sub>w<sub>0</sub>)</figcaption>
+          </figure>
+          <figure class="slice-card">
+            <canvas id="canvas-reo" width="320" height="200" aria-label="Reoptimised axial dose slice"></canvas>
+            <figcaption>Reoptimised (R<sub>i</sub> = A<sub>i</sub>w<sub>i</sub>)</figcaption>
+          </figure>
+          <figure class="slice-card">
+            <canvas id="canvas-diff" width="320" height="200" aria-label="Signed dose difference Reoptimised minus Fixed"></canvas>
+            <figcaption>Difference (Reopt &minus; Fixed, &plusmn;35% Rx)</figcaption>
+          </figure>
+        </div>
+
+        <div class="contour-key">
+          <span><i class="swatch swatch-tgt"></i>OuterTarget</span>
+          <span><i class="swatch swatch-oar"></i>Core (avoidance)</span>
+          <span><i class="swatch swatch-ins"></i>Insert</span>
+          <span class="colorbar-note">Dose map: viridis 0–125% Rx</span>
+        </div>
+
+        <div id="case-metrics-grid" class="metrics-grid" aria-live="polite"></div>
+
+        <div class="dvh-wrap">
+          <h3>Cumulative DVH (equal-volume voxels)</h3>
+          <svg id="dvh-svg" viewBox="0 0 640 248" role="img" aria-label="Cumulative dose-volume histogram comparing fixed and reoptimised doses for OuterTarget and Core"></svg>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>
+        All metrics are physical dose scaled to 2.0 Gy/fraction (RBE = 1.0). This retrospective phantom study is not a
+        clinical decision tool. Notice that the offline experiment paid for all 12 reoptimisations upfront; budget <em>k</em>
+        counts reoptimisations, not staff hours.
+      </p>
+      <p id="status-line" class="status-line" aria-live="polite">Loading precomputed results…</p>
+    </footer>
+  </main>
+
+  <script src="app.js?v=2" defer></script>
+</body>
+</html>

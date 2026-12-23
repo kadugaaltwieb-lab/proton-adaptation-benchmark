@@ -1,0 +1,29 @@
+# Virtual environments and caches
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Upstream medical data / large binary arrays (never redistribute or commit)
+*.mat
+*.npz
+*.npy
+*.nrrd
+*.mha
+*.nii
+*.nii.gz
+*.h5
+
+# Large video files (published via GitHub Release with SHA-256 checksums)
+*.mp4
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

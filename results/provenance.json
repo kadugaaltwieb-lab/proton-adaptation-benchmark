@@ -1,0 +1,63 @@
+{
+  "study_id": "proton-adaptation-tg119-v1",
+  "config_sha256": "b175c8b08aea0388833e52b668e15f6f19170954adb7a01356ce3ba25ea0225a",
+  "frozen_date": "2026-12-23",
+  "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+  "python_version": "3.12.16",
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "dependency_versions": {
+    "pyRadPlan": "0.10.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "SimpleITK": "2.6.0",
+    "pillow": "13.0.0",
+    "pytest": "9.2.0"
+  },
+  "upstream_assets": {
+    "phantom_resource": "pyRadPlan.data.phantoms/TG119.mat",
+    "phantom_sha256": "f4e34fface3a9dc2ce21106c65921d590fabd72eaff9d78845c92d00ffb42c74",
+    "phantom_bytes": 23728931,
+    "machine_resource": "pyRadPlan.data.machines/protons_Generic.mat",
+    "machine_sha256": "24d1a5f24e0adcb39b28aa688787c8c9559d419a39273a2b9093e9088d96393d",
+    "machine_bytes": 1239807
+  },
+  "upstream_pyradplan_tag": "v0.10.2",
+  "upstream_pyradplan_commit": "9b40c4b788ad056d370689f7658598b4ad0fdf0b",
+  "hlut": [
+    [
+      -1024.0,
+      0.001
+    ],
+    [
+      -999.0,
+      0.001
+    ],
+    [
+      -90.0,
+      0.95
+    ],
+    [
+      -45.0,
+      0.99
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      100.0,
+      1.095
+    ],
+    [
+      350.0,
+      1.199
+    ],
+    [
+      3000.0,
+      2.505
+    ]
+  ],
+  "peak_rss_mb": 4141.0
+}

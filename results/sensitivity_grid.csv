@@ -1,0 +1,7 @@
+case_id,state,grid_mm,target_d95_pct,target_d2_pct,target_v95_pct,oar_mean_pct,oar_d2_pct,shortfall_95_pp,dij_runtime_s,opt_runtime_s,opt_success,matrix_nnz
+reference,reference,4.0x4.0x4.0,96.8839,104.9619,97.6709,33.6761,58.4396,0.0,9.367,32.744,True,27519238
+reference,reference,3.0x3.0x2.5,96.8616,104.5994,97.801,35.6707,61.5031,0.0,54.249,112.891,True,78014678
+central_15mm_high,fixed,4.0x4.0x4.0,66.7639,103.9906,51.2772,32.856,54.5949,28.2361,9.497,0.0,True,27219214
+central_15mm_high,fixed,3.0x3.0x2.5,75.8536,104.4653,73.1429,35.5648,61.5031,19.1464,18.878,0.0,True,77114039
+central_15mm_high,reopt,4.0x4.0x4.0,91.4218,110.1373,90.7588,50.4261,72.4851,3.5782,9.497,61.248,True,27219214
+central_15mm_high,reopt,3.0x3.0x2.5,92.5106,108.7009,91.4186,50.366,73.9168,2.4894,18.878,92.21,True,77114039
